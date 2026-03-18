@@ -1,0 +1,1091 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aniversário Haru Yagami</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-main: #9147ff;
+      --bg-dark: #2a1248;
+      --panel: rgba(19, 9, 34, 0.88);
+      --panel-soft: rgba(255, 255, 255, 0.10);
+      --text: #f7f4ff;
+      --muted: #d7ccf7;
+      --danger: #ff5f73;
+      --success: #55df7d;
+      --warning: #ffcf5a;
+      --paper: #ffffff;
+      --shadow: 0 18px 60px rgba(0, 0, 0, 0.35);
+      --radius-xl: 24px;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      min-height: 100%;
+      font-family: 'Inter', sans-serif;
+      background: radial-gradient(circle at top, #a970ff 0%, var(--bg-main) 40%, #5c249d 100%);
+      color: var(--text);
+    }
+
+    body {
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font: inherit;
+    }
+
+    .hidden { display: none !important; }
+
+    .screen {
+      min-height: 100vh;
+      width: 100%;
+      display: none;
+      padding: 24px;
+      position: relative;
+    }
+
+    .screen.active {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .panel {
+      width: min(920px, 100%);
+      background: var(--panel);
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: var(--radius-xl);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(10px);
+      padding: 28px;
+    }
+
+    .system-wrap {
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+      text-align: center;
+    }
+
+    .system-text {
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--warning);
+      min-height: 32px;
+    }
+
+    .name-title {
+      font-family: 'Cinzel', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      margin: 0;
+      letter-spacing: 0.08em;
+      text-align: center;
+    }
+
+    .profile-frame {
+      width: min(320px, 100%);
+      min-height: 240px;
+      background: rgba(255,255,255,0.06);
+      border: 2px solid rgba(255,255,255,0.18);
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .profile-frame img {
+      max-width: 100%;
+      max-height: 340px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      image-rendering: auto;
+      border-radius: 10px;
+      display: block;
+    }
+
+    .alert {
+      color: var(--danger);
+      font-weight: 700;
+      text-align: center;
+      font-size: 1rem;
+    }
+
+    .input-row, .upload-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .code-input {
+      width: min(280px, 100%);
+      padding: 14px 16px;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.12);
+      color: var(--text);
+      text-align: center;
+      font-size: 1.1rem;
+      letter-spacing: 0.3em;
+    }
+
+    .code-input::placeholder { color: rgba(255,255,255,0.55); letter-spacing: 0.1em; }
+
+    .btn {
+      padding: 14px 20px;
+      border: none;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #c9a6ff, #ffffff);
+      color: #271145;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.22);
+      transition: transform 0.16s ease, opacity 0.16s ease;
+    }
+
+    .btn:hover { transform: translateY(-2px); }
+    .btn:active { transform: translateY(0); }
+
+    .btn-secondary {
+      background: rgba(255,255,255,0.14);
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      max-width: 680px;
+      text-align: center;
+    }
+
+    .overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 6, 21, 0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+    }
+
+    .overlay.active { display: flex; }
+
+    .overlay-card {
+      width: min(720px, 100%);
+      background: #180a2b;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 24px;
+      padding: 24px;
+      text-align: center;
+      box-shadow: var(--shadow);
+    }
+
+    .potato-preview {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 220px;
+      margin: 18px 0 10px;
+      background: rgba(255,255,255,0.06);
+      border-radius: 18px;
+      padding: 16px;
+      overflow: hidden;
+    }
+
+    .potato-preview img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+    }
+
+    .potato-caption {
+      color: var(--warning);
+      font-weight: 700;
+      font-size: 1.4rem;
+      letter-spacing: 0.18em;
+      margin: 10px 0 18px;
+    }
+
+    .level-container {
+      width: min(1200px, 100%);
+      display: grid;
+      gap: 22px;
+    }
+
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .game-title {
+      margin: 0;
+      font-family: 'Cinzel', serif;
+      letter-spacing: 0.06em;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+    }
+
+    .grid-levels {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px;
+    }
+
+    .level-card {
+      padding: 18px;
+      background: rgba(16, 8, 31, 0.84);
+      border-radius: 18px;
+      border: 1px solid rgba(255,255,255,0.12);
+      text-align: center;
+      display: grid;
+      gap: 10px;
+      align-content: space-between;
+      min-height: 150px;
+    }
+
+    .level-card.locked { opacity: 0.55; }
+    .level-card h3 { margin: 0; font-size: 1.1rem; }
+    .level-card p { margin: 0; color: var(--muted); }
+
+    .puzzle-layout {
+      display: block;
+    }
+
+    .board-panel {
+      background: rgba(16, 8, 31, 0.88);
+      border-radius: 22px;
+      padding: 20px;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+    }
+
+    .board-panel h2 {
+      margin-top: 0;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.3rem, 2.5vw, 1.9rem);
+    }
+
+
+    .board-wrap {
+      display: grid;
+      gap: 18px;
+      justify-items: center;
+    }
+
+    .board-title {
+      margin: 0;
+      text-align: center;
+      font-family: 'Cinzel', serif;
+      font-size: clamp(1.4rem, 2.7vw, 2rem);
+    }
+
+    .puzzle-area {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .drop-zone {
+      background: rgba(255,255,255,0.06);
+      border: 2px dashed rgba(255,255,255,0.18);
+      border-radius: 24px;
+      padding: 18px;
+      width: min(760px, 100%);
+      display: grid;
+      gap: 10px;
+    }
+
+    .slots-grid,
+    .pieces-grid {
+      display: grid;
+      gap: 10px;
+      justify-content: center;
+    }
+
+    .slot,
+    .piece {
+      border-radius: 12px;
+      user-select: none;
+      -webkit-user-select: none;
+      touch-action: none;
+    }
+
+    .slot {
+      background: rgba(255,255,255,0.10);
+      border: 2px dashed rgba(255,255,255,0.16);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .slot.correct {
+      outline: 4px solid rgba(85, 223, 125, 0.95);
+      outline-offset: -4px;
+    }
+
+    .slot.wrong {
+      outline: 4px solid rgba(255, 95, 115, 0.95);
+      outline-offset: -4px;
+    }
+
+    .piece {
+      cursor: grab;
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-color: #fff;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.2);
+      border: 2px solid rgba(255,255,255,0.18);
+      transition: transform 0.12s ease;
+    }
+
+    .piece:active { cursor: grabbing; transform: scale(1.02); }
+
+    .pieces-grid {
+      background: rgba(255,255,255,0.06);
+      border-radius: 24px;
+      padding: 16px;
+      min-height: 120px;
+      width: min(760px, 100%);
+    }
+
+    .status-line {
+      text-align: center;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .center-card {
+      width: min(760px, 100%);
+      background: rgba(16, 8, 31, 0.9);
+      border-radius: 24px;
+      padding: 28px;
+      border: 1px solid rgba(255,255,255,0.12);
+      box-shadow: var(--shadow);
+      text-align: center;
+    }
+
+    .message-paper {
+      background: #fff;
+      color: #232323;
+      border-radius: 20px;
+      padding: 26px;
+      white-space: pre-wrap;
+      line-height: 1.8;
+      text-align: left;
+      margin: 20px 0;
+      max-height: 55vh;
+      overflow: auto;
+    }
+
+    .completed-paper {
+      width: min(760px, 100%);
+      aspect-ratio: 900 / 1300;
+      margin: 20px 0;
+      border-radius: 24px;
+      background-size: contain;
+      background-position: center;
+      background-repeat: no-repeat;
+      background-color: transparent;
+    }
+
+    .balloons-screen {
+  background-image: linear-gradient(rgba(255,255,255,0.10), rgba(255,255,255,0.10)), url('assets/balloons-bg.png');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.final-card {
+  width: min(920px, 100%);
+  background: rgba(245, 238, 255, 0.96);
+  color: #231233;
+  border-radius: 30px;
+  padding: 28px 28px 34px;
+  box-shadow: 0 22px 60px rgba(0,0,0,0.30);
+  text-align: center;
+  border: 3px solid rgba(255,255,255,0.55);
+}
+
+.final-title {
+  margin: 0 0 22px;
+  font-family: 'Cinzel', serif;
+  font-size: clamp(2.3rem, 6vw, 4.8rem);
+  line-height: 0.95;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  background: linear-gradient(180deg, #6b3bbd 0%, #5a2d91 40%, #3a1d5f 100%);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow:
+     0 2px 0 #2d1150,
+     0 8px 14px rgba(0,0,0,0.25);
+}
+
+.final-gif-frame {
+  width: min(760px, 100%);
+  min-height: 220px;
+  max-height: 52vh;
+  margin: 0 auto 24px;
+  padding: 14px;
+  border-radius: 24px;
+  background: linear-gradient(180deg, rgba(255,255,255,0.92), rgba(246,240,255,0.92));
+  border: 2px solid rgba(145, 71, 255, 0.18);
+  box-shadow:
+    inset 0 0 0 1px rgba(255,255,255,0.75),
+    0 12px 30px rgba(42,18,72,0.12);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.final-gif-frame img {
+  max-width: 100%;
+  max-height: calc(52vh - 28px);
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  border-radius: 16px;
+}
+
+.final-message-text {
+  white-space: pre-wrap;
+  line-height: 1.9;
+  text-align: center;
+  color: #2d2240;
+  font-size: clamp(1rem, 2vw, 1.15rem);
+  margin-top: 8px;
+}
+
+
+    @media (max-width: 640px) {
+      .screen { padding: 14px; }
+      .panel, .sidebar, .board-panel, .center-card, .final-card { padding: 18px; }
+      .profile-frame { min-height: 180px; }
+    }
+  </style>
+</head>
+<body>
+  <section id="loginScreen" class="screen active">
+    <div class="panel system-wrap">
+      <div id="bootText" class="system-text">identificando...</div>
+      <h1 id="haruName" class="name-title hidden">Haru Yagami</h1>
+      <div id="profileFrame" class="profile-frame hidden">
+        <img id="profileImage" src="assets/profile.png" alt="Foto de perfil de Haru Yagami" />
+      </div>
+      <div id="loginPrompt" class="hidden" style="display:grid; gap:16px; width:100%; justify-items:center;">
+        <div class="alert">Acesso Negado. Digite a senha para continuar.</div>
+        <div class="input-row">
+          <input id="passwordInput" class="code-input" type="text" maxlength="6" inputmode="numeric" placeholder="000000" />
+          <button id="enterBtn" class="btn">Entrar</button>
+        </div>
+        <div class="upload-row">
+          <label class="btn btn-secondary" for="potatoInput">Enviar imagem</label>
+          <input id="potatoInput" type="file" accept=".gif,.png,.jpg,.jpeg" class="hidden" />
+        </div>
+        <div class="hint">Somente um arquivo específico revela o código. O nome do arquivo precisa corresponder exatamente ao que o sistema espera.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="levelsScreen" class="screen">
+    <div class="level-container">
+      <div class="topbar">
+        <h1 class="game-title">Mensagens desbloqueadas</h1>
+        <button id="startUnlockedLevelBtn" class="btn">Continuar do nível atual</button>
+      </div>
+      <div id="levelsGrid" class="grid-levels"></div>
+    </div>
+  </section>
+
+  <section id="puzzleScreen" class="screen">
+    <div class="level-container">
+      <div class="topbar">
+        <button id="backToLevelsBtn" class="btn btn-secondary">Voltar aos níveis</button>
+        <div id="levelProgressText" class="hint">Nível 1 de 10</div>
+      </div>
+      <div class="puzzle-layout">
+        
+
+        <main class="board-panel">
+          <div class="board-wrap">
+            <h2 id="boardTitle" class="board-title">Carregando...</h2>
+            <div class="puzzle-area">
+              <div class="drop-zone">
+                <div id="slotsGrid" class="slots-grid"></div>
+              </div>
+              <div id="piecesGrid" class="pieces-grid"></div>
+            </div>
+            <div id="statusLine" class="status-line">Arraste as peças para os espaços corretos.</div>
+          </div>
+        </main>
+      </div>
+    </div>
+  </section>
+
+  <section id="messageScreen" class="screen">
+    <div class="center-card">
+      <h1 id="completedLevelTitle" class="game-title">Mensagem completa</h1>
+      <div id="completedPaper" class="completed-paper"></div>
+      <button id="nextLevelBtn" class="btn">Próximo nível</button>
+    </div>
+  </section>
+
+  <section id="victoryScreen" class="screen">
+    <div class="center-card">
+      <h1 class="game-title">Você chegou ao fim</h1>
+      <div class="message-paper" style="text-align:center;">
+        Todas as mensagens foram desbloqueadas com sucesso. O sistema reconhece que você concluiu os 10 níveis.
+      </div>
+      <button id="proceedFinalBtn" class="btn">Prosseguir</button>
+    </div>
+  </section>
+
+  <section id="finalScreen" class="screen balloons-screen">
+    <div class="final-card">
+      <h1 class="final-title">Feliz Aniversário Haru!!</h1>
+
+      <div class="final-gif-frame">
+        <img id="finalGif" src="assets/final.png" alt="Gif final de aniversário para Haru" />
+      </div>
+
+      <div id="finalMessage" class="final-message-text"></div>
+    </div>
+  </section>
+
+  <div id="potatoOverlay" class="overlay">
+    <div class="overlay-card">
+      <h2 class="game-title">Código revelado</h2>
+      <div class="potato-preview">
+        <img id="potatoPreviewImage" alt="Imagem enviada" />
+      </div>
+      <div id="potatoCaption" class="potato-caption">000000</div>
+      <div class="input-row">
+        <button id="copyCodeBtn" class="btn">Copiar código</button>
+        <button id="closeOverlayBtn" class="btn btn-secondary">Fechar</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const PASSWORD_CODE = '483921';
+    const TOTAL_LEVELS = 10;
+    const PIECES_PER_LEVEL = [2, 4, 6, 8, 10, 12, 14, 16, 18, 20];
+    // progresso não é salvo — sempre reinicia ao atualizar a página
+
+    const SCREENS = {
+      login: document.getElementById('loginScreen'),
+      levels: document.getElementById('levelsScreen'),
+      puzzle: document.getElementById('puzzleScreen'),
+      message: document.getElementById('messageScreen'),
+      victory: document.getElementById('victoryScreen'),
+      final: document.getElementById('finalScreen')
+    };
+
+    const bootText = document.getElementById('bootText');
+    const haruName = document.getElementById('haruName');
+    const profileFrame = document.getElementById('profileFrame');
+    const loginPrompt = document.getElementById('loginPrompt');
+    const passwordInput = document.getElementById('passwordInput');
+    const potatoInput = document.getElementById('potatoInput');
+    const potatoOverlay = document.getElementById('potatoOverlay');
+    const potatoPreviewImage = document.getElementById('potatoPreviewImage');
+    const potatoCaption = document.getElementById('potatoCaption');
+
+    const levelsGrid = document.getElementById('levelsGrid');
+    const startUnlockedLevelBtn = document.getElementById('startUnlockedLevelBtn');
+    const backToLevelsBtn = document.getElementById('backToLevelsBtn');
+    const levelProgressText = document.getElementById('levelProgressText');
+    const boardTitle = document.getElementById('boardTitle');
+    const slotsGrid = document.getElementById('slotsGrid');
+    const piecesGrid = document.getElementById('piecesGrid');
+    const statusLine = document.getElementById('statusLine');
+    const completedLevelTitle = document.getElementById('completedLevelTitle');
+    const completedPaper = document.getElementById('completedPaper');
+    const finalMessage = document.getElementById('finalMessage');
+
+    let state = {
+      unlockedLevel: 1,
+      completedLevels: [],
+      currentLevel: 1,
+      levelData: {},
+      currentPlacements: [],
+      currentPieceOrder: []
+    };
+
+    function showScreen(name) {
+      Object.values(SCREENS).forEach(screen => screen.classList.remove('active'));
+      SCREENS[name].classList.add('active');
+    }
+
+    function wait(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    async function bootSequence() {
+      await wait(1400);
+      bootText.textContent = 'identificando...';
+      await wait(1200);
+      bootText.textContent = 'perfil localizado';
+      await wait(700);
+      haruName.classList.remove('hidden');
+      profileFrame.classList.remove('hidden');
+      await wait(450);
+      loginPrompt.classList.remove('hidden');
+    }
+
+    async function fetchText(path) {
+      const response = await fetch(path);
+      if (!response.ok) {
+        throw new Error(`Falha ao carregar ${path}`);
+      }
+      return await response.text();
+    }
+
+    function escapeHtml(text) {
+      return text
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    function makePaperSVG(title, body, levelNumber) {
+      const width = 900;
+      const height = 1300;
+      const wrappedTitle = wrapLines(title.trim() || `Nível ${levelNumber}`, 20);
+      const wrappedBody = wrapLines(body.trim(), 38);
+
+      const titleTspans = wrappedTitle.map((line, index) =>
+        `<tspan x="450" dy="${index === 0 ? 0 : 48}">${escapeHtml(line)}</tspan>`
+      ).join('');
+
+      const minY = 270;
+      const bottomMargin = 110;
+      const availableHeight = height - minY - bottomMargin;
+
+      let fontSize = 31;
+      let lineHeight = 38;
+
+      if (wrappedBody.length >= 12) {
+        fontSize = 29;
+        lineHeight = 35;
+      }
+      if (wrappedBody.length >= 16) {
+        fontSize = 26;
+        lineHeight = 32;
+      }
+      if (wrappedBody.length >= 20) {
+        fontSize = 23;
+        lineHeight = 28;
+      }
+      if (wrappedBody.length >= 24) {
+        fontSize = 20;
+        lineHeight = 24;
+      }
+
+      const bodyBlockHeight = wrappedBody.length * lineHeight;
+      const startY = bodyBlockHeight >= availableHeight
+        ? minY
+        : minY + ((availableHeight - bodyBlockHeight) * 0.28);
+
+      const bodyTspans = wrappedBody.map((line, index) =>
+        `<tspan x="450" text-anchor="middle" dy="${index === 0 ? 0 : lineHeight}">${escapeHtml(line)}</tspan>`
+      ).join('');
+
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}">
+          <defs>
+            <linearGradient id="paperBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fffaf0"/>
+              <stop offset="100%" stop-color="#f8eedf"/>
+            </linearGradient>
+            <filter id="paperTexture" x="0" y="0" width="100%" height="100%">
+              <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" result="noise"/>
+              <feColorMatrix in="noise" type="saturate" values="0" result="monoNoise"/>
+              <feComponentTransfer in="monoNoise" result="softNoise">
+                <feFuncA type="table" tableValues="0 0 0.03 0.05"/>
+              </feComponentTransfer>
+            </filter>
+            <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="12" stdDeviation="14" flood-color="#2a1248" flood-opacity="0.16"/>
+            </filter>
+          </defs>
+
+          <rect x="18" y="18" width="864" height="1264" rx="34" fill="url(#paperBg)" filter="url(#shadow)"/>
+          <rect x="18" y="18" width="864" height="1264" rx="34" fill="#ffffff" opacity="0.18"/>
+          <rect x="18" y="18" width="864" height="1264" rx="34" fill="#000000" filter="url(#paperTexture)" opacity="0.45"/>
+          <rect x="36" y="36" width="828" height="1228" rx="28" fill="none" stroke="#e2d2bf" stroke-width="2"/>
+
+          <text x="450" y="118" text-anchor="middle" font-family="Palatino Linotype, Book Antiqua, Georgia, serif" font-size="46" font-weight="700" fill="#3c244f">${titleTspans}</text>
+
+          <line x1="110" y1="178" x2="360" y2="178" stroke="#dcc8b1" stroke-width="2.2"/>
+          <line x1="540" y1="178" x2="790" y2="178" stroke="#dcc8b1" stroke-width="2.2"/>
+          <text x="450" y="190" text-anchor="middle" font-family="Georgia, serif" font-size="34" fill="#d3baa0">∞</text>
+
+          <text x="450" y="${startY}" text-anchor="middle" font-family="Segoe Script, Lucida Handwriting, Brush Script MT, cursive" font-size="${fontSize}" fill="#2e221c">${bodyTspans}</text>
+        </svg>
+      `;
+
+      return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    }
+
+    function wrapLines(text, maxChars) {
+      const paragraphs = text.split(/\n+/);
+      const lines = [];
+      paragraphs.forEach((paragraph, pIndex) => {
+        const words = paragraph.split(/\s+/).filter(Boolean);
+        if (words.length === 0) {
+          lines.push(' ');
+          return;
+        }
+        let current = '';
+        words.forEach(word => {
+          const test = current ? `${current} ${word}` : word;
+          if (test.length <= maxChars) {
+            current = test;
+          } else {
+            if (current) lines.push(current);
+            current = word;
+          }
+        });
+        if (current) lines.push(current);
+        if (pIndex !== paragraphs.length - 1) lines.push(' ');
+      });
+      return lines;
+    }
+
+    async function loadAllLevelData() {
+      for (let i = 1; i <= TOTAL_LEVELS; i++) {
+        const [title, text] = await Promise.all([
+          fetchText(`data/titles/level${i}.txt`),
+          fetchText(`data/messages/level${i}.txt`)
+        ]);
+
+        state.levelData[i] = {
+          title: title.trim(),
+          message: text.trim(),
+          pieces: PIECES_PER_LEVEL[i - 1],
+          image: makePaperSVG(title, text, i)
+        };
+      }
+
+      const ending = await fetchText('data/final-message.txt');
+      finalMessage.textContent = ending.trim();
+    }
+
+    function getGridForPieceCount(pieceCount) {
+      const targetRatio = 1300 / 900; // altura / largura da carta
+      let best = null;
+
+      for (let cols = 1; cols <= pieceCount; cols++) {
+        const rows = Math.ceil(pieceCount / cols);
+        const ratio = rows / cols;
+        const emptyCells = (rows * cols) - pieceCount;
+        const score = Math.abs(ratio - targetRatio) + (emptyCells * 0.22);
+
+        if (!best || score < best.score) {
+          best = { cols, rows, score };
+        }
+      }
+
+      return { cols: best.cols, rows: best.rows };
+    }
+
+    function shuffledArray(length) {
+      const arr = Array.from({ length }, (_, i) => i);
+      do {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      } while (arr.every((value, index) => value === index));
+      return arr;
+    }
+
+    function renderLevels() {
+      levelsGrid.innerHTML = '';
+      for (let i = 1; i <= TOTAL_LEVELS; i++) {
+        const unlocked = i <= state.unlockedLevel;
+        const done = state.completedLevels.includes(i);
+        const card = document.createElement('div');
+        card.className = `level-card ${unlocked ? '' : 'locked'}`;
+        card.innerHTML = `
+          <h3>Nível ${i}</h3>
+          <p>${PIECES_PER_LEVEL[i - 1]} peças</p>
+          <p>${done ? 'Concluído' : unlocked ? 'Disponível' : 'Bloqueado'}</p>
+          <button class="btn ${unlocked ? '' : 'btn-secondary'}" ${unlocked ? '' : 'disabled'}>
+            ${done ? 'Jogar novamente' : 'Abrir'}
+          </button>
+        `;
+        const btn = card.querySelector('button');
+        if (unlocked) {
+          btn.addEventListener('click', () => openLevel(i));
+        }
+        levelsGrid.appendChild(card);
+      }
+      startUnlockedLevelBtn.textContent = `Começar do nível 1`;
+    }
+
+    function buildPuzzleBoard(level) {
+      const data = state.levelData[level];
+      let pieceCount = data.pieces;
+      let { cols, rows } = getGridForPieceCount(pieceCount);
+
+      // Ajuste leve: garante grade completa (sem espaços vazios)
+      const fullCount = cols * rows;
+      if (fullCount !== pieceCount) {
+        pieceCount = fullCount; // pequeno aumento proporcional
+      }
+      const boardWidth = Math.min(window.innerWidth < 700 ? window.innerWidth - 90 : 720, 720);
+      const slotWidth = Math.floor(boardWidth / cols) - 10;
+      const slotHeight = Math.floor((slotWidth * 1300) / 900);
+      const safeHeight = Math.min(slotHeight, 210);
+
+      slotsGrid.style.gridTemplateColumns = `repeat(${cols}, ${slotWidth}px)`;
+      piecesGrid.style.gridTemplateColumns = `repeat(${Math.min(cols, 4)}, ${slotWidth}px)`;
+
+      slotsGrid.innerHTML = '';
+      piecesGrid.innerHTML = '';
+      state.currentPlacements = Array(pieceCount).fill(null);
+      state.currentPieceOrder = shuffledArray(pieceCount);
+
+      for (let i = 0; i < pieceCount; i++) {
+        const slot = document.createElement('div');
+        slot.className = 'slot';
+        slot.dataset.index = i;
+        slot.style.width = `${slotWidth}px`;
+        slot.style.height = `${safeHeight}px`;
+        slot.addEventListener('dragover', event => event.preventDefault());
+        slot.addEventListener('drop', handleDropOnSlot);
+        slotsGrid.appendChild(slot);
+      }
+
+      state.currentPieceOrder.forEach(pieceIndex => {
+        const piece = createPieceElement(pieceIndex, cols, rows, slotWidth, safeHeight, data.image, pieceCount);
+        piecesGrid.appendChild(piece);
+      });
+
+      statusLine.textContent = 'Arraste as peças para os espaços corretos.';
+      updateSmartOutline();
+    }
+
+    function createPieceElement(pieceIndex, cols, rows, width, height, image, totalPieces) {
+      const piece = document.createElement('div');
+      piece.className = 'piece';
+      piece.draggable = true;
+      piece.dataset.pieceIndex = pieceIndex;
+      piece.style.width = `${width}px`;
+      piece.style.height = `${height}px`;
+
+      const x = pieceIndex % cols;
+      const y = Math.floor(pieceIndex / cols);
+      const bgX = cols === 1 ? 0 : (x / (cols - 1)) * 100;
+      const bgY = rows === 1 ? 0 : (y / (rows - 1)) * 100;
+
+      piece.style.backgroundImage = `url("${image}")`;
+      piece.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
+      piece.style.backgroundPosition = `${bgX}% ${bgY}%`;
+
+      piece.addEventListener('dragstart', handleDragStart);
+      piece.addEventListener('dragend', () => piece.classList.remove('dragging'));
+      piece.addEventListener('dblclick', () => moveBackToTray(piece));
+      return piece;
+    }
+
+    let draggedPiece = null;
+
+    function handleDragStart(event) {
+      draggedPiece = event.target;
+      event.target.classList.add('dragging');
+      event.dataTransfer.setData('text/plain', event.target.dataset.pieceIndex);
+    }
+
+    function handleDropOnSlot(event) {
+      event.preventDefault();
+      const slot = event.currentTarget;
+      const slotIndex = Number(slot.dataset.index);
+      if (!draggedPiece) return;
+
+      const existing = slot.querySelector('.piece');
+      if (existing) {
+        piecesGrid.appendChild(existing);
+      }
+
+      const previousParent = draggedPiece.parentElement;
+      if (previousParent && previousParent.classList.contains('slot')) {
+        const previousIndex = Number(previousParent.dataset.index);
+        state.currentPlacements[previousIndex] = null;
+      }
+
+      slot.innerHTML = '';
+      slot.appendChild(draggedPiece);
+      state.currentPlacements[slotIndex] = Number(draggedPiece.dataset.pieceIndex);
+      draggedPiece = null;
+      updateSmartOutline();
+      checkCompletion();
+    }
+
+    function moveBackToTray(piece) {
+      const parent = piece.parentElement;
+      if (parent && parent.classList.contains('slot')) {
+        state.currentPlacements[Number(parent.dataset.index)] = null;
+        piecesGrid.appendChild(piece);
+        updateSmartOutline();
+      }
+    }
+
+    function updateSmartOutline() {
+      document.querySelectorAll('.slot').forEach(slot => {
+        slot.classList.remove('correct', 'wrong');
+        const slotIndex = Number(slot.dataset.index);
+        const piece = slot.querySelector('.piece');
+        if (!piece) return;
+        const pieceIndex = Number(piece.dataset.pieceIndex);
+        if (pieceIndex === slotIndex) {
+          slot.classList.add('correct');
+        } else {
+          slot.classList.add('wrong');
+        }
+      });
+    }
+
+    function checkCompletion() {
+      const complete = state.currentPlacements.every((pieceIndex, slotIndex) => pieceIndex === slotIndex);
+      if (!complete) return;
+
+      const current = state.currentLevel;
+      if (!state.completedLevels.includes(current)) {
+        state.completedLevels.push(current);
+        state.completedLevels.sort((a, b) => a - b);
+      }
+      if (current < TOTAL_LEVELS) {
+        state.unlockedLevel = Math.max(state.unlockedLevel, current + 1);
+      }
+      
+
+      completedLevelTitle.textContent = state.levelData[current].title;
+      completedPaper.style.backgroundImage = `url("${state.levelData[current].image}")`;
+      showScreen('message');
+    }
+
+    function openLevel(level) {
+      state.currentLevel = level;
+      const data = state.levelData[level];
+      boardTitle.textContent = data.title;
+      levelProgressText.textContent = `Nível ${level} de ${TOTAL_LEVELS} • ${data.pieces} peças`;
+      showScreen('puzzle');
+      buildPuzzleBoard(level);
+    }
+
+    function handleCorrectPassword() {
+      renderLevels();
+      showScreen('levels');
+    }
+
+    function tryEnterPassword() {
+      const value = passwordInput.value.replace(/\D/g, '').slice(0, 6);
+      passwordInput.value = value;
+      if (value.length !== 6) {
+        statusLine.textContent = 'A senha precisa ter exatamente 6 dígitos.';
+        return;
+      }
+      if (value !== PASSWORD_CODE) {
+        alert('Senha incorreta.');
+        return;
+      }
+      handleCorrectPassword();
+    }
+
+    function handlePotatoFile(file) {
+      if (!file) return;
+      if (file.name !== 'potato.gif') return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        potatoPreviewImage.src = reader.result;
+        potatoCaption.textContent = PASSWORD_CODE;
+        potatoOverlay.classList.add('active');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function copyCode() {
+      navigator.clipboard.writeText(PASSWORD_CODE).then(() => {
+        potatoCaption.textContent = `${PASSWORD_CODE} • copiado`;
+        setTimeout(() => {
+          potatoCaption.textContent = PASSWORD_CODE;
+        }, 1500);
+      });
+    }
+
+    document.getElementById('enterBtn').addEventListener('click', tryEnterPassword);
+    passwordInput.addEventListener('input', () => {
+      passwordInput.value = passwordInput.value.replace(/\D/g, '').slice(0, 6);
+    });
+    passwordInput.addEventListener('keydown', event => {
+      if (event.key === 'Enter') tryEnterPassword();
+    });
+    potatoInput.addEventListener('change', event => handlePotatoFile(event.target.files?.[0]));
+    document.getElementById('copyCodeBtn').addEventListener('click', copyCode);
+    document.getElementById('closeOverlayBtn').addEventListener('click', () => potatoOverlay.classList.remove('active'));
+    startUnlockedLevelBtn.addEventListener('click', () => openLevel(state.unlockedLevel));
+    backToLevelsBtn.addEventListener('click', () => {
+      renderLevels();
+      showScreen('levels');
+    });
+    document.getElementById('nextLevelBtn').addEventListener('click', () => {
+      const next = state.currentLevel + 1;
+      if (next <= TOTAL_LEVELS) {
+        openLevel(next);
+      } else {
+        showScreen('victory');
+      }
+    });
+    document.getElementById('proceedFinalBtn').addEventListener('click', () => showScreen('final'));
+
+    window.addEventListener('resize', () => {
+      if (SCREENS.puzzle.classList.contains('active')) {
+        buildPuzzleBoard(state.currentLevel);
+      }
+    });
+
+    async function init() {
+      try {
+        await loadAllLevelData();
+      } catch (error) {
+        console.error(error);
+        alert('Erro ao carregar os arquivos .txt. Verifique se as pastas e nomes dos arquivos estão corretos.');
+      }
+
+      bootSequence();
+    }
+
+    init();
+  </script>
+</body>
+</html>
